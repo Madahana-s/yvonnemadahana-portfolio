@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yvonne Madahana · Portfolio</title>
+<style>
+:root {
+  --ink: #1a1208;
+  --paper: #f5f0e8;
+  --cream: #ede8da;
+  --gold: #b8860b;
+  --gold-light: #d4a830;
+  --sage: #4a6741;
+  --muted: #6b5e4e;
+  --line: rgba(26,18,8,0.12);
+  --serif: Georgia, 'Times New Roman', serif;
+  --sans: 'Segoe UI', Arial, Helvetica, sans-serif;
+  --mono: 'Courier New', Courier, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 1rem 4rem; display: flex; justify-content: space-between; align-items: center; background: rgba(245,240,232,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav-logo { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--ink); }
+.nav-contact { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em; color: var(--gold); text-decoration: none; border: 1px solid var(--gold); border-radius: 999px; padding: 0.3rem 0.9rem; transition: background 0.2s, color 0.2s; white-space: nowrap; }
+.nav-contact:hover { background: var(--gold); color: var(--paper); }
+
+/* HERO */
+.hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 4rem; }
+.hero-left { display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem 4rem 5rem; }
+.hero-tag { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.75rem; }
+.hero-tag::before { content: ''; display: inline-block; width: 2rem; height: 1px; background: var(--gold); }
+.hero h1 { font-family: var(--serif); font-size: clamp(2.6rem, 5vw, 5rem); font-weight: 900; line-height: 1.05; margin-bottom: 0.25rem; letter-spacing: -0.02em; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-name { font-family: var(--serif); font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 400; color: var(--muted); font-style: italic; border-bottom: 1.5px dashed var(--gold); display: inline-block; margin-bottom: 1.8rem; padding-bottom: 0.15rem; }
+.hero-summary { font-size: 0.95rem; color: var(--muted); max-width: 420px; line-height: 1.9; margin-bottom: 1.2rem; }
+.hero-statement { font-size: 0.88rem; color: var(--ink); max-width: 420px; line-height: 1.85; margin-bottom: 2rem; border-left: 2px solid var(--gold); padding-left: 1rem; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.badge { display: inline-block; padding: 0.3rem 0.85rem; border: 1px solid var(--line); border-radius: 999px; font-size: 0.7rem; letter-spacing: 0.07em; color: var(--muted); background: var(--cream); }
+.badge.gold { border-color: var(--gold); color: var(--gold); background: rgba(184,134,11,0.06); }
+.hero-right { position: relative; background: var(--cream); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 4rem 3rem; overflow: hidden; }
+.hero-right::before { content: ''; position: absolute; width: 380px; height: 380px; border-radius: 50%; background: radial-gradient(circle, rgba(184,134,11,0.11) 0%, transparent 70%); top: 50%; left: 50%; transform: translate(-50%,-50%); }
+.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; width: 100%; max-width: 360px; position: relative; z-index: 1; }
+.stat-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem; position: relative; overflow: hidden; }
+.stat-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, var(--gold), var(--gold-light)); }
+.stat-num { font-family: var(--serif); font-size: 2.6rem; font-weight: 900; color: var(--ink); line-height: 1; margin-bottom: 0.25rem; }
+.stat-num span { color: var(--gold); font-size: 1.5rem; }
+.stat-label { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* SECTIONS */
+section { padding: 5rem 5rem; border-top: 1px solid var(--line); }
+.section-header { display: flex; align-items: baseline; gap: 1.2rem; margin-bottom: 3rem; }
+.section-num { font-family: var(--mono); font-size: 0.68rem; color: var(--gold); letter-spacing: 0.15em; flex-shrink: 0; }
+.section-title { font-family: var(--serif); font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; }
+.section-line { flex: 1; height: 1px; background: var(--line); margin-bottom: 0.4rem; }
+
+/* EXPERIENCE */
+.exp-item { display: grid; grid-template-columns: 200px 1fr; gap: 2.5rem; padding: 2.5rem 0; border-bottom: 1px solid var(--line); }
+.exp-item:last-child { border-bottom: none; }
+.exp-period { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--gold); margin-bottom: 0.4rem; }
+.exp-org { font-size: 0.83rem; font-weight: 600; color: var(--ink); margin-bottom: 0.15rem; }
+.exp-location { font-size: 0.73rem; color: var(--muted); font-style: italic; }
+.exp-title { font-family: var(--serif); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.8rem; line-height: 1.2; }
+.exp-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 1rem; line-height: 1.8; font-style: italic; }
+.exp-subhead { font-family: var(--mono); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 1rem 0 0.5rem; }
+.exp-list { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; margin-bottom: 0.5rem; }
+.exp-list li { display: flex; gap: 0.7rem; font-size: 0.86rem; line-height: 1.65; color: var(--ink); }
+.exp-list li::before { content: '→'; color: var(--gold); flex-shrink: 0; margin-top: 0.05rem; }
+.exp-list li strong { color: var(--ink); font-weight: 600; }
+.exp-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
+.exp-tag { font-size: 0.66rem; letter-spacing: 0.06em; padding: 0.18rem 0.6rem; background: var(--cream); border: 1px solid var(--line); border-radius: 4px; color: var(--muted); }
+
+/* EVENTS */
+.events-section { background: var(--cream); }
+.events-group { margin-bottom: 2.5rem; }
+.events-group-label { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+.events-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.2rem; }
+.event-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1.4rem 1.6rem; position: relative; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+.event-card:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(26,18,8,0.08); }
+.event-card.full { grid-column: 1 / -1; }
+.event-year { font-family: var(--mono); font-size: 0.66rem; color: var(--gold); letter-spacing: 0.15em; margin-bottom: 0.45rem; }
+.event-title { font-family: var(--serif); font-size: 1rem; font-weight: 700; margin-bottom: 0.45rem; line-height: 1.3; }
+.event-desc { font-size: 0.79rem; color: var(--muted); line-height: 1.6; }
+.event-card .corner { position: absolute; bottom: 0; right: 0; width: 44px; height: 44px; background: linear-gradient(135deg, transparent 50%, rgba(184,134,11,0.08) 50%); }
+
+/* PUBLICATIONS */
+.pub-intro { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.5rem; line-height: 1.8; max-width: 600px; }
+.journal-impact { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--gold); padding: 1.4rem 1.6rem; margin-bottom: 2rem; }
+.journal-impact-title { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; color: var(--ink); margin-bottom: 0.6rem; }
+.journal-impact p { font-size: 0.85rem; color: var(--muted); line-height: 1.75; margin-bottom: 0.6rem; }
+.journal-impact p:last-child { margin-bottom: 0; color: var(--ink); }
+.pub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.85rem; }
+.pub-chip { background: var(--cream); border: 1px solid var(--line); border-radius: 7px; padding: 0.8rem 1rem; font-size: 0.78rem; color: var(--ink); line-height: 1.4; position: relative; transition: background 0.2s; }
+.pub-chip:hover { background: var(--paper); }
+.pub-chip::before { content: '✦'; position: absolute; top: 0.45rem; right: 0.65rem; font-size: 0.48rem; color: var(--gold); opacity: 0.55; }
+.pub-chip-link { border-color: var(--gold); text-decoration: none; font-weight: 500; color: var(--ink); }
+.pub-chip-link:hover { background: var(--paper); color: var(--gold); }
+
+/* SKILLS */
+.skills-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+.skill-group-title { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.skill-rows { display: flex; flex-direction: column; gap: 0.9rem; margin-bottom: 1.5rem; }
+.skill-item { }
+.skill-label { display: flex; justify-content: space-between; font-size: 0.8rem; margin-bottom: 0.3rem; }
+.skill-label span { color: var(--muted); font-size: 0.72rem; }
+.skill-track { height: 3px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.skill-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--gold-light)); border-radius: 999px; }
+
+/* EDUCATION */
+.edu-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+.edu-card { border: 1px solid var(--line); border-radius: 10px; padding: 1.8rem; }
+.edu-degree { font-family: var(--serif); font-size: 0.95rem; font-weight: 700; margin-bottom: 0.45rem; line-height: 1.3; }
+.edu-school { font-size: 0.8rem; font-weight: 500; color: var(--ink); margin-bottom: 0.2rem; }
+.edu-period { font-family: var(--mono); font-size: 0.65rem; color: var(--gold); letter-spacing: 0.1em; }
+
+/* CERTIFICATIONS */
+.cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap: 0.85rem; }
+.cert-item { display: flex; align-items: flex-start; gap: 0.7rem; padding: 0.85rem 1rem; background: var(--cream); border-radius: 8px; border: 1px solid var(--line); }
+.cert-icon { width: 24px; height: 24px; min-width: 24px; background: linear-gradient(135deg, var(--gold), var(--gold-light)); border-radius: 5px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; color: white; margin-top: 0.1rem; }
+.cert-name { font-size: 0.8rem; font-weight: 500; line-height: 1.4; }
+
+/* REFERENCES */
+.ref-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; }
+.ref-card { padding: 1.8rem; border: 1px solid var(--line); border-radius: 10px; background: var(--cream); }
+.ref-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 700; margin-bottom: 0.2rem; }
+.ref-role { font-size: 0.78rem; color: var(--muted); margin-bottom: 0.12rem; }
+.ref-org { font-size: 0.76rem; font-weight: 500; color: var(--sage); margin-bottom: 0.6rem; }
+.ref-contact { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); font-style: italic; }
+
+footer { background: var(--ink); color: rgba(245,240,232,0.5); padding: 2.5rem 5rem; display: flex; justify-content: space-between; align-items: center; }
+.footer-name { font-family: var(--serif); font-size: 1.3rem; color: var(--paper); font-style: italic; }
+.footer-note { font-size: 0.72rem; letter-spacing: 0.1em; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { opacity:0; transform:translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-up.visible { opacity:1; transform:translateY(0); }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0.9rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { grid-template-columns: 1fr; min-height: auto; }
+  .hero-left { padding: 5rem 1.5rem 2.5rem; }
+  .hero-right { padding: 2.5rem 1.5rem; }
+  section { padding: 3.5rem 1.5rem; }
+  .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+  .edu-grid, .ref-grid { grid-template-columns: 1fr; }
+  .skills-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  footer { flex-direction: column; gap: 0.75rem; padding: 2rem 1.5rem; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Yvonne Madahana · Portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#highlights">Key Events</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#references">References</a></li>
+  </ul>
+  <a href="mailto:yvonnekasoha@gmail.com" class="nav-contact">yvonnekasoha@gmail.com</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top" style="border-top:none; padding:0; padding-top:4rem;">
+  <div class="hero-left">
+    <div class="hero-tag">Graduate Engineer &amp; Administrator</div>
+    <h1>Driven by<br><em>Purpose,</em><br>Powered by<br>Systems.</h1>
+    <div class="hero-name">Yvonne Madahana</div>
+    <p class="hero-summary">
+      Graduate Engineer and Administrator with a background in Agricultural and Biosystems Engineering and a growing interest in water, environmental and development-focused work. Over four years of experience spanning field data collection, environmental project support, engineering communication, and programme coordination, including 30+ newsletter editions and 10+ journal issues published within a professional engineering society. EBK Registered Graduate Member.
+    </p>
+    <div class="hero-badges">
+      <span class="badge gold">EBK Reg. B25530</span>
+      <span class="badge">KeSEBAE K22100</span>
+      <span class="badge">BSc Agricultural &amp; Biosystems Engineering</span>
+      <span class="badge">Nairobi, Kenya</span>
+      <span class="badge gold"><a href="mailto:yvonnekasoha@gmail.com" style="color:inherit;text-decoration:none;">yvonnekasoha@gmail.com</a></span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-num">4<span>+</span></div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">10<span>+</span></div>
+        <div class="stat-label">Journal Issues Published</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">18K<span>+</span></div>
+        <div class="stat-label">Journal Reader Engagements</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">30<span>+</span></div>
+        <div class="stat-label">Newsletters Written</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Annual Conferences Coordinated</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-header fade-up">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Professional Experience</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- KeSEBAE -->
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-period">Aug 2022 – Present</div>
+      <div class="exp-org">KeSEBAE</div>
+      <div class="exp-location">Nairobi, Kenya</div>
+    </div>
+    <div>
+      <div class="exp-title">Administrator &amp; Coordinator</div>
+      <p class="exp-desc">Primary liaison between the Council, members, chapters and committees, providing administrative, strategic and programme coordination support across all society functions.</p>
+
+      <div class="exp-subhead">Key Achievements</div>
+      <ul class="exp-list">
+        <li>Implemented accounting software to digitise financial operations, reducing manual processing time by over 40% and improving invoicing and receipt tracking accuracy.</li>
+        <li>Planned and executed multiple large-scale events including annual conferences, symposia, webinars, workshops and professional training programmes, managing end-to-end logistics, speakers, volunteers and service providers.</li>
+        <li>Coordinated three annual conferences: the 2022 inaugural conference on "Engineering a Sustainable World" with an industrial visit to Thiba Dam; the 2023 international conference on "Engineering Agenda 2063: The Africa We Want" in collaboration with PASAE (Pan-African Society of Agricultural Engineers) with an industrial visit to the Olkaria Geothermal Plant; and the 2025 conference on "Engineering Climate Change" with industrial visits to New KCC and TELCOS Ltd in Nakuru, personally accompanying the TELCOS group.</li>
+        <li>Coordinated the February 2026 Engineering Education, Practice and Regulation Symposium attended by approximately 100 participants, managing all logistics, registrations, and programme delivery.</li>
+        <li>Supported the preparation of the Society President's keynote address at the 2026 symposium.</li>
+        <li>Streamlined administrative workflows by integrating AI-powered and digital tools, significantly reducing turnaround times for reports, communications, and programme materials.</li>
+        <li>Managed the journal publication process end-to-end across 10+ issues: manuscript intake, peer-review coordination, formatting, DOI assignment, quality assurance, and final publication.</li>
+        <li>Authored 30+ newsletter editions spanning diverse engineering disciplines as primary content contributor.</li>
+        <li>Delivered speeches at official society functions including the opening of the Kenyatta University Biosystems Engineering Chapter and at KeSEBAE cocktail events.</li>
+        <li>Coordinated and participated in courtesy visits to 13 partner institutions across government, academia, UN agencies and industry, including Kenyatta University, University of Nairobi, NEMA, NIA, REREC, EBK, AFA, UNEP, UN-Habitat, KERRA, KCB, Equity Bank, and Brookside Dairies, attending in an administrative capacity and on occasion as a representative of young and women engineers within the society, with some engagements contributing to the development of Memoranda of Understanding.</li>
+        <li>Assisted in the coordination of the Africa Catalyst Phase 5 programme (Feb 2024 to Jan 2025), working alongside the Honorary Vice Secretary in a Royal Academy of Engineering multi-firm collaboration to raise the profile of agricultural engineering across Africa.</li>
+      </ul>
+
+      <div class="exp-subhead">Key Responsibilities</div>
+      <ul class="exp-list">
+        <li><strong>Member Relations and Correspondence:</strong> Serve as the primary liaison and first point of contact for member enquiries, coordinating high-volume correspondence across email, telephone and social media platforms, and ensuring timely follow-up between members and the Council.</li>
+        <li><strong>Governance and Meeting Support:</strong> Record and prepare minutes for Council, committee and AGM meetings including sessions held over Zoom; support preparation of AGM packs and, on occasion, facilitate society election processes; assist in drafting memorandums, official statements, and governance documents as required by the Council.</li>
+        <li><strong>Event and Programme Coordination:</strong> Plan and manage events end-to-end including webinars, workshops and training programmes, covering scheduling, logistics, platform setup, participant communications, facilitation support, and post-event reporting; coordinate conference proceedings as part of annual conference activities.</li>
+        <li><strong>Communications and Content:</strong> Author newsletter articles as primary content contributor; design promotional flyers and event media assets; manage the society's social media presence across multiple platforms, creating and scheduling content and maintaining consistent branding.</li>
+        <li><strong>Digital Systems and Financial Administration:</strong> Manage and improve the society's digital ecosystem including website, membership databases, and virtual meeting platforms; leverage AI and productivity tools to streamline workflows; handle invoicing, receipt tracking, and financial record maintenance.</li>
+        <li><strong>Compliance and Records Management:</strong> File statutory returns with the Registrar of Societies; maintain office files and compliance documentation, ensuring records are accessible, accurate and up to date.</li>
+        <li><strong>Stakeholder Engagement:</strong> Lead and coordinate industrial and courtesy visits to partner institutions, government bodies, and industry organisations on behalf of the society.</li>
+        <li><strong>Staff and Resource Management:</strong> Supervise and mentor support staff and interns during major events; monitor office equipment and resources, reporting maintenance needs promptly.</li>
+      </ul>
+
+      <div class="exp-tags">
+        <span class="exp-tag">Programme Coordination</span>
+        <span class="exp-tag">Digital Systems</span>
+        <span class="exp-tag">Journal Publishing</span>
+        <span class="exp-tag">Financial Admin</span>
+        <span class="exp-tag">Minutes Writing</span>
+        <span class="exp-tag">Webinar Management</span>
+        <span class="exp-tag">Social Media</span>
+        <span class="exp-tag">Graphic Design</span>
+        <span class="exp-tag">Content Writing</span>
+        <span class="exp-tag">Event Management</span>
+        <span class="exp-tag">AI Tools</span>
+        <span class="exp-tag">Stakeholder Engagement</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log Associates -->
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-period">May – Aug 2022</div>
+      <div class="exp-org">Log Associates Limited</div>
+      <div class="exp-location">Nairobi, Kenya</div>
+    </div>
+    <div>
+      <div class="exp-title">Environmental Engineering Intern</div>
+      <p class="exp-desc">Contributed to the Kibera Investment Delivering Safe Water Project, a multi-stakeholder initiative involving Shining Hope for Communities (SHOFCO), Aqua for All and Health Partners (AHPS), and Log Associates as collaborators.</p>
+      <ul class="exp-list">
+        <li>Assisted in the preparation and execution of Environmental and Social Impact Assessments (ESIAs), supporting identification and mitigation of potential project impacts.</li>
+        <li>Trained field enumerators on data collection protocols and tools, ensuring consistent and accurate data gathering across project sites.</li>
+        <li>Collected field data using KoboCollect and GPS equipment; processed and analysed results to generate insights informing project decision-making.</li>
+        <li>Drafted Expressions of Interest (EOIs) and Requests for Proposals (RFPs) to support business development and project procurement activities.</li>
+        <li>Wrote and maintained meeting minutes for project team meetings, ensuring accurate records and clear action point tracking.</li>
+        <li>Conducted site visits to assess progress, verify compliance with technical and environmental standards, and identify emerging issues.</li>
+        <li>Prepared comprehensive project documentation including progress reports, site records, and technical updates.</li>
+        <li>Collaborated with multidisciplinary teams across SHOFCO, AHPS, and Log Associates to contribute to shared project goals and timely delivery of outputs.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">ESIA</span>
+        <span class="exp-tag">KoboCollect</span>
+        <span class="exp-tag">GPS Data Collection</span>
+        <span class="exp-tag">Enumerator Training</span>
+        <span class="exp-tag">EOI and RFP Writing</span>
+        <span class="exp-tag">Minutes Writing</span>
+        <span class="exp-tag">Technical Reporting</span>
+        <span class="exp-tag">Environmental Compliance</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Africa Vocational -->
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-period">Dec 2021 – Mar 2022</div>
+      <div class="exp-org">Africa Vocational Education Researchers and Consultants</div>
+      <div class="exp-location">Kiambu, Kenya</div>
+    </div>
+    <div>
+      <div class="exp-title">Consultant</div>
+      <p class="exp-desc">Developed and reviewed Technical and Vocational Education and Training (TVET) learning guides across various engineering disciplines.</p>
+
+      <ul class="exp-list">
+        <li>Developed and revised TVET learning guides aligned to content standards, including a guide on configuring agricultural machinery mechatronics systems, ensuring pedagogical accuracy and regulatory compliance.</li>
+        <li>Critically reviewed existing guides and provided structured recommendations to enhance content quality, clarity, and consistency.</li>
+        <li>Captioned images and formatted chapter layouts in accordance with prescribed style guidelines to ensure uniformity across publications.</li>
+        <li>Completed final guides through rigorous proofreading, integration of further reading resources, and meticulous compilation of reference materials.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">TVET Curriculum</span>
+        <span class="exp-tag">Technical Writing</span>
+        <span class="exp-tag">Mechatronics Engineering</span>
+        <span class="exp-tag">Editorial Review</span>
+        <span class="exp-tag">Instructional Design</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gedo Associates -->
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-period">Mar – May 2021</div>
+      <div class="exp-org">Gedo Associates Ltd</div>
+      <div class="exp-location">Nairobi, Kenya</div>
+    </div>
+    <div>
+      <div class="exp-title">Student Intern</div>
+      <ul class="exp-list">
+        <li>Prepared irrigation scheme layouts and pipeline profiles using AutoCAD software.</li>
+        <li>Created detailed designs of piped and canal irrigation systems in Microsoft Excel.</li>
+        <li>Used Global Mapper to generate ground elevations and CROPWAT FAO software to determine crop water requirements.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">AutoCAD</span>
+        <span class="exp-tag">Irrigation Design</span>
+        <span class="exp-tag">CROPWAT</span>
+        <span class="exp-tag">Global Mapper</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Kaptumo -->
+  <div class="exp-item fade-up">
+    <div>
+      <div class="exp-period">Aug – Sep 2019</div>
+      <div class="exp-org">Kaptumo Tea Factory</div>
+      <div class="exp-location">Nandi, Kenya</div>
+    </div>
+    <div>
+      <div class="exp-title">Student Attachee</div>
+      <ul class="exp-list">
+        <li>Serviced and maintained driers, boiler, gearboxes, and hydraulic systems for minimal downtime.</li>
+        <li>Diagnosed and troubleshot mechanical problems, restoring machines to peak performance.</li>
+        <li>Replaced components including bearings, conveyor belts, and steam traps; adhered strictly to workplace safety protocols.</li>
+      </ul>
+      <div class="exp-tags">
+        <span class="exp-tag">Mechanical Maintenance</span>
+        <span class="exp-tag">Troubleshooting</span>
+        <span class="exp-tag">Safety Compliance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEY EVENTS -->
+<section id="highlights" class="events-section">
+  <div class="section-header fade-up">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Key Events Coordinated</h2>
+    <div class="section-line"></div>
+  </div>
+
+  <!-- Conferences -->
+  <div class="events-group fade-up">
+    <div class="events-group-label">Conferences and Symposia</div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-year">DEC 2022</div>
+        <div class="event-title">1st Annual Conference: Engineering a Sustainable World</div>
+        <p class="event-desc">Coordinated end-to-end: invites, logistics, registrations, proceedings, and post-event reporting. Approximately 60 participants.</p>
+        <div class="corner"></div>
+      </div>
+      <div class="event-card">
+        <div class="event-year">DEC 2023</div>
+        <div class="event-title">2nd Annual Conference: Engineering Agenda 2063 — The Africa We Want</div>
+        <p class="event-desc">International conference in collaboration with PASAE. Managed all logistics, registrations, proceedings, and stakeholder communications. Approximately 80 participants.</p>
+        <div class="corner"></div>
+      </div>
+      <div class="event-card">
+        <div class="event-year">APR 2025</div>
+        <div class="event-title">3rd Annual Conference: Engineering Climate Change</div>
+        <p class="event-desc">Coordinated end-to-end logistics, registrations, proceedings, and communications.</p>
+        <div class="corner"></div>
+      </div>
+      <div class="event-card">
+        <div class="event-year">FEB 2026</div>
+        <div class="event-title">Engineering Education, Practice and Regulation Symposium</div>
+        <p class="event-desc">Full coordination of the symposium attended by approximately 100 participants. Supported the preparation of the Society President's keynote address.</p>
+        <div class="corner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Training -->
+  <div class="events-group fade-up">
+    <div class="events-group-label">Professional Training Programmes</div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-year">MAY 2023 &amp; JUN 2024</div>
+        <div class="event-title">Training of Clerks of Works on Contract Management</div>
+        <p class="event-desc">Coordinated two cohorts for the Ministry of Agriculture, each with approximately 60–70 participants. Cohort 1: May 2023. Cohort 2: June 2024, Burch Resort, Naivasha. Also participated as trainee and obtained certification in Contract Management.</p>
+        <div class="corner"></div>
+      </div>
+      <div class="event-card">
+        <div class="event-year">JUN 2023</div>
+        <div class="event-title">Professional Registration Training for Graduate Engineers</div>
+        <p class="event-desc">Coordinated training for graduate engineers seeking EBK professional registration. Approximately 60–70 participants. Handled all logistics, scheduling, reporting, and participant communications.</p>
+        <div class="corner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Industrial Visits -->
+  <div class="events-group fade-up">
+    <div class="events-group-label">Industrial Visits</div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-year">OCT 2022</div>
+        <div class="event-title">Konza Technopolis</div>
+        <p class="event-desc">Led the KeSEBAE team visit, managing all logistics and team coordination.</p>
+        <div class="corner"></div>
+      </div>
+      <div class="event-card">
+        <div class="event-year">DEC 2022</div>
+        <div class="event-title">Thiba Dam</div>
+        <p class="event-desc">Coordinated as part of the 1st Annual Conference programme.</p>
+        <div class="corner"></div>
+      </div>
+      <div class="event-card">
+        <div class="event-year">DEC 2023</div>
+        <div class="event-title">Olkaria Geothermal Plant</div>
+        <p class="event-desc">Coordinated as part of the PASAE international conference programme.</p>
+        <div class="corner"></div>
+      </div>
+      <div class="event-card">
+        <div class="event-year">APR 2025</div>
+        <div class="event-title">New KCC and TELCOS Ltd, Nakuru</div>
+        <p class="event-desc">Coordinated dual-site visit. Personally accompanied the TELCOS group delegation.</p>
+        <div class="corner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Programmes -->
+  <div class="events-group fade-up">
+    <div class="events-group-label">Programmes and Initiatives</div>
+    <div class="events-grid">
+      <div class="event-card">
+        <div class="event-year">2024 – 2025</div>
+        <div class="event-title">Africa Catalyst Phase 5: Royal Academy of Engineering</div>
+        <p class="event-desc">Assisted in coordinating a programme raising the profile of agricultural engineering across Africa, in partnership with the Royal Academy of Engineering and multiple collaborating organisations.</p>
+        <div class="corner"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Courtesy Visits -->
+  <div class="events-group fade-up">
+    <div class="events-group-label">Institutional Courtesy Visits and Partnerships</div>
+    <div class="events-grid">
+      <div class="event-card full">
+        <div class="event-year">2022 – Present</div>
+        <div class="event-title">Partner Institutions — Government, Academia, UN Agencies and Industry</div>
+        <p class="event-desc">Coordinated and participated in courtesy visits to 13 organisations: Kenyatta University, University of Nairobi, National Environment Management Authority (NEMA), National Irrigation Authority (NIA), Rural Electrification and Renewable Energy Corporation (REREC), Engineers Board of Kenya (EBK), Agriculture and Food Authority (AFA), United Nations Environment Programme (UNEP), United Nations Human Settlements Programme (UN-Habitat), Kenya Roads Board (KERRA), Kenya Commercial Bank (KCB), Equity Bank, and Brookside Dairies. Attended in an administrative capacity and on occasion as a representative of young and women engineers within the society. Some engagements contributed to the development of Memoranda of Understanding.</p>
+        <div class="corner"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section id="publications">
+  <div class="section-header fade-up">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Newsletters Authored &amp; Journal Editorial Work</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="journal-impact fade-up">
+    <div class="journal-impact-title">Journal of Engineering in Agriculture and the Environment — Production Editor</div>
+    <p>As Production Editor, I managed the end-to-end publication cycle across 10+ peer-reviewed issues: manuscript intake via email and OJS (Open Journal Systems), peer review coordination, copyediting to APA 7th edition standards, figure and table nomenclature standardisation, DOI assignment, and final publication.</p>
+    <p><strong>18,000+</strong> cumulative abstract views across 94 published articles &nbsp;·&nbsp; <strong>10+</strong> issues produced &nbsp;·&nbsp; International contributor base</p>
+  </div>
+  <p class="pub-intro fade-up">Primary content contributor for 30+ newsletter editions spanning the breadth of engineering disciplines. Three editions are available to read below.</p>
+  <div class="pub-grid fade-up">
+    <div class="pub-chip">Innovative Construction Materials</div>
+    <div class="pub-chip">Annual Conference Editions</div>
+    <div class="pub-chip">Water Distribution in Kenya</div>
+    <div class="pub-chip">KeSEBAE for You</div>
+    <div class="pub-chip">Forestry Engineering</div>
+    <div class="pub-chip">Climate Change Engineering</div>
+    <div class="pub-chip">Off Road Machines</div>
+    <div class="pub-chip">Welding Engineering</div>
+    <div class="pub-chip">Lubrication Engineering (Tribology)</div>
+    <div class="pub-chip">Food Engineering</div>
+    <div class="pub-chip">Chemical Engineering</div>
+    <a class="pub-chip pub-chip-link" href="https://drive.google.com/file/d/1FzSwG6kq2soiQhVBwQuL_scGyffbEfLU/view?usp=sharing" target="_blank" rel="noopener">Environmental Engineering ↗</a>
+    <a class="pub-chip pub-chip-link" href="https://drive.google.com/file/d/1MiOlKOP_9qwBYNgUj1-lkePPMSMKfuc9/view?usp=sharing" target="_blank" rel="noopener">Engineering Water and Sanitation ↗</a>
+    <div class="pub-chip">AI in Agriculture</div>
+    <a class="pub-chip pub-chip-link" href="https://drive.google.com/file/d/1XyIs9VSYcDyhMxtAKgsnPUTAIUvb4_yC/view?usp=sharing" target="_blank" rel="noopener">Nairobi River Reclamation ↗</a>
+    <div class="pub-chip">Housing the Rural Population</div>
+    <div class="pub-chip">Solid Waste Management in Kenya</div>
+    <div class="pub-chip">Steel Structures for Agricultural Production</div>
+    <div class="pub-chip">Electricity for Transformation of Kenya</div>
+    <div class="pub-chip">Managing Our Environment</div>
+    <div class="pub-chip">Biomedical Engineering</div>
+    <div class="pub-chip">Urban Air Quality Management</div>
+    <div class="pub-chip">Where Do EBA Engineers Work?</div>
+    <div class="pub-chip">Irrigation and Drainage Engineering</div>
+    <div class="pub-chip">EBESA Career Talk Feature</div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--cream);">
+  <div class="section-header fade-up">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Core Competencies</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-wrap fade-up">
+    <div>
+      <div class="skill-group-title">Digital and Technical</div>
+      <div class="skill-rows">
+        <div class="skill-item">
+          <div class="skill-label">Website and Database Management <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Financial Software and Accounting <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">AI-Powered Productivity Tools <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Design and Multimedia Platforms <span>Proficient</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">KoboCollect and GPS Data Collection <span>Proficient</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:74%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">AutoCAD and Engineering Software <span>Proficient</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:72%"></div></div>
+        </div>
+      </div>
+      <div class="skill-group-title" style="margin-top:1.5rem">Languages</div>
+      <div class="skill-rows">
+        <div class="skill-item">
+          <div class="skill-label">English <span>Professional Proficiency</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:95%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Kiswahili <span>Native Proficiency</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="skill-group-title">Administration and Leadership</div>
+      <div class="skill-rows">
+        <div class="skill-item">
+          <div class="skill-label">Event Planning and Logistics <span>Expert</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:93%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Technical Writing and Editorial <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Minutes Writing and Meeting Management <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Webinar and Virtual Meeting Management <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:86%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Stakeholder and Committee Liaison <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:87%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Social Media Management <span>Proficient</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:82%"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-label">Journal Publishing and DOI Management <span>Advanced</span></div>
+          <div class="skill-track"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-header fade-up">
+    <span class="section-num">05</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="edu-grid fade-up">
+    <div class="edu-card">
+      <div class="edu-degree">MSc Soil and Water Engineering</div>
+      <div class="edu-school">Jomo Kenyatta University of Agriculture and Technology</div>
+      <div class="edu-period">Aug 2024 – Present · Nairobi</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">BSc Agricultural and Biosystems Engineering</div>
+      <div class="edu-school">Kenyatta University</div>
+      <div class="edu-period">Sep 2015 – Jul 2021 · Nairobi</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Diploma in Mechanical Engineering (Plant Option), Module I and II</div>
+      <div class="edu-school">Vitech Training Institute</div>
+      <div class="edu-period">Jan 2019 – Nov 2021 · Nairobi</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Kenya Certificate of Secondary Education (KCSE)</div>
+      <div class="edu-school">Kapsabet Girls High School</div>
+      <div class="edu-period">Feb 2011 – Dec 2014 · Nandi</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications" style="background:var(--cream);">
+  <div class="section-header fade-up">
+    <span class="section-num">06</span>
+    <h2 class="section-title">Certifications and Registrations</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="cert-grid fade-up">
+    <div class="cert-item">
+      <div class="cert-icon">✓</div>
+      <div class="cert-name">Graduate Member, Engineers Board of Kenya (B25530) · Feb 2024 – Present</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">✓</div>
+      <div class="cert-name">Member, KeSEBAE (K22100) · Dec 2022 – Present</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">✓</div>
+      <div class="cert-name">Contract Management</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">✓</div>
+      <div class="cert-name">Leadership Development and Mentorship</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">✓</div>
+      <div class="cert-name">Data Governance</div>
+    </div>
+    <div class="cert-item">
+      <div class="cert-icon">✓</div>
+      <div class="cert-name">Introduction to Environmental Governance</div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section id="references">
+  <div class="section-header fade-up">
+    <span class="section-num">07</span>
+    <h2 class="section-title">References</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="ref-grid fade-up">
+    <div class="ref-card">
+      <div class="ref-name">Eng. John O. Nyaguti</div>
+      <div class="ref-role">Managing Director</div>
+      <div class="ref-org">Gedo Associates Ltd, Nairobi</div>
+      <div class="ref-contact">Available upon request</div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-name">Eng. Mwamzali Shiribwa</div>
+      <div class="ref-role">Honorary Secretary</div>
+      <div class="ref-org">KeSEBAE, Nairobi</div>
+      <div class="ref-contact">Available upon request</div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-name">Amos Kola</div>
+      <div class="ref-role">Technical Manager</div>
+      <div class="ref-org">Log Associates Ltd, Nairobi</div>
+      <div class="ref-contact">Available upon request</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Yvonne Madahana</div>
+  <div class="footer-note">Graduate Engineer · Administrator · Nairobi, Kenya · <a href="mailto:yvonnekasoha@gmail.com" style="color:inherit;">yvonnekasoha@gmail.com</a></div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+}, { threshold: 0.07 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
